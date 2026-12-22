@@ -1,10 +1,11 @@
 // Pie.jsx
-// Datos de contacto, horario de recepción y redes.
+// Datos de contacto, horario de recepción, enlaces y redes.
+import { Link } from "react-router";
 import "./Pie.css";
 
 function Pie() {
   return (
-    <footer className="pie" id="contacto">
+    <footer className="pie">
       <div className="pie__marca">
         <span className="pie__logo">Malva</span>
         <p>Estudio de pilates en Gràcia desde 2021.</p>
@@ -29,15 +30,18 @@ function Pie() {
       </div>
 
       <div>
-        <h4>Contacto</h4>
-        <p>
-          hola@malvapilates.com
-          <br />
-          @malva.pilates
-        </p>
+        <h4>Estudio</h4>
+        <nav className="pie__enlaces">
+          <Link to="/clases">Clases</Link>
+          <Link to="/horario">Horario</Link>
+          <Link to="/precios">Precios</Link>
+          <Link to="/contacto">Contacto</Link>
+        </nav>
       </div>
 
-      <p className="pie__legal">© 2026 Malva Pilates · Proyecto de portfolio, estudio ficticio</p>
+      <p className="pie__legal">
+        © 2026 Malva Pilates · hola@malvapilates.com · @malva.pilates · Proyecto de portfolio, estudio ficticio
+      </p>
     </footer>
   );
 }

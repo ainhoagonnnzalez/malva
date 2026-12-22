@@ -1,0 +1,28 @@
+.cabecera-pagina {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 2rem;
+  padding: 4.5rem var(--margen) 2.2rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.cabecera-pagina .etiqueta {
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.cabecera-pagina__intro {
+  max-width: 440px;
+  justify-self: end;
+}
+
+@media (max-width: 800px) {
+  .cabecera-pagina {
+    grid-template-columns: 1fr;
+    padding-top: 3rem;
+  }
+  .cabecera-pagina__intro {
+    justify-self: start;
+  }
+}

@@ -6,6 +6,25 @@
   border-bottom: 1px solid var(--linea);
 }
 
+/* En la portada la cabecera flota encima de la foto */
+.cabecera--inicio {
+  position: fixed;
+  left: 0;
+  right: 0;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.cabecera--transparente {
+  background: transparent;
+  color: var(--crema);
+  border-bottom-color: rgba(246, 241, 235, 0.3);
+}
+
+.cabecera--transparente .navbar__menu {
+  color: var(--crema);
+  border-color: var(--crema);
+}
+
 .cabecera__aviso {
   background: var(--ciruela);
   color: var(--crema);
@@ -37,6 +56,12 @@
   text-underline-offset: 4px;
 }
 
+/* NavLink añade la clase "active" al enlace de la página en la que estás */
+.navbar__lado a.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .navbar__lado .boton {
   padding: 0.55rem 1.2rem;
 }
@@ -47,17 +72,50 @@
   line-height: 1;
 }
 
-@media (max-width: 800px) {
-  .navbar__lado a:not(.boton) {
-    display: none; /* en móvil solo dejamos el logo y Reservar */
-  }
+.navbar__menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--ciruela);
+  border-radius: 999px;
+  color: var(--ciruela);
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.navbar__movil {
+  display: none;
+}
+
+@media (max-width: 900px) {
   .navbar {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr;
   }
   .navbar__lado:first-child {
     display: none;
   }
+  .navbar__lado a:not(.boton) {
+    display: none;
+  }
+  .navbar__lado--derecha {
+    gap: 0.6rem;
+  }
+  .navbar__menu {
+    display: block;
+  }
   .navbar__logo {
     font-size: 1.6rem;
+  }
+  .navbar__movil {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--linea);
+  }
+  .navbar__movil a {
+    padding: 1rem var(--margen);
+    border-bottom: 1px solid var(--linea);
+    font-size: 1rem;
+  }
+  .navbar__movil a.active {
+    background: var(--malva-claro);
   }
 }

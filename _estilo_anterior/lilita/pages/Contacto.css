@@ -1,0 +1,135 @@
+.contacto {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr; /* formulario | datos */
+  gap: 4rem;
+}
+
+.contacto__form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  max-width: 620px;
+}
+
+.contacto__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.contacto__form input,
+.contacto__form select,
+.contacto__form textarea {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ciruela);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ciruela);
+  padding: 0.6rem 0;
+  border-radius: 0;
+}
+
+.contacto__form textarea {
+  resize: vertical;
+}
+
+.contacto__form input:focus,
+.contacto__form select:focus,
+.contacto__form textarea:focus {
+  outline: none;
+  border-bottom-width: 2px;
+}
+
+.contacto__gracias {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 2.5rem;
+  background: var(--malva);
+  align-self: start;
+}
+
+.contacto__gracias h2 {
+  font-family: var(--titulos);
+  font-weight: 400;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+}
+
+.contacto__gracias .enlace {
+  background: none;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+}
+
+.contacto__datos {
+  border-top: 1px solid var(--ciruela);
+}
+
+.contacto__datos > div {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.contacto__datos h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.preguntas {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem;
+  background: var(--malva-claro);
+}
+
+.preguntas details {
+  border-bottom: 1px solid var(--linea);
+}
+
+.preguntas details:first-child {
+  border-top: 1px solid var(--ciruela);
+}
+
+.preguntas summary {
+  cursor: pointer;
+  padding: 1.1rem 0;
+  font-weight: 600;
+  list-style: none; /* quita el triángulo por defecto */
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.preguntas summary::after {
+  content: "+";
+  font-family: var(--titulos);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.preguntas details[open] summary::after {
+  content: "–";
+}
+
+.preguntas details p {
+  padding-bottom: 1.1rem;
+  max-width: 560px;
+}
+
+@media (max-width: 900px) {
+  .contacto,
+  .preguntas {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}

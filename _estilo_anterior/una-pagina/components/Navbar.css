@@ -1,0 +1,63 @@
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--crema);
+  border-bottom: 1px solid var(--linea);
+}
+
+.cabecera__aviso {
+  background: var(--ciruela);
+  color: var(--crema);
+  text-align: center;
+  font-size: 0.75rem;
+  padding: 0.45rem var(--margen);
+}
+
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* lado - logo - lado */
+  align-items: center;
+  padding: 0.9rem var(--margen);
+}
+
+.navbar__lado {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.85rem;
+}
+
+.navbar__lado--derecha {
+  justify-content: flex-end;
+}
+
+.navbar__lado a:not(.boton):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.navbar__lado .boton {
+  padding: 0.55rem 1.2rem;
+}
+
+.navbar__logo {
+  font-family: var(--titulos);
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+@media (max-width: 800px) {
+  .navbar__lado a:not(.boton) {
+    display: none; /* en móvil solo dejamos el logo y Reservar */
+  }
+  .navbar {
+    grid-template-columns: 1fr auto;
+  }
+  .navbar__lado:first-child {
+    display: none;
+  }
+  .navbar__logo {
+    font-size: 1.6rem;
+  }
+}

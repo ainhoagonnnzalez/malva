@@ -1,30 +1,94 @@
 // Navbar.jsx
-// Barra fina de avisos arriba y, debajo, logo centrado con los enlaces a los lados.
+// Barra de aviso arriba y, debajo, logo centrado con los enlaces a los lados.
+// En móvil los enlaces se esconden en un menú desplegable.
+// En la portada la cabecera va transparente encima de la foto, y se vuelve crema al bajar.
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router";
 import "./Navbar.css";
 
+const IZQUIERDA = [
+  { ruta: "/clases", texto: "Clases" },
+  { ruta: "/horario", texto: "Horario" },
+  { ruta: "/precios", texto: "Precios" },
+];
+
+const DERECHA = [
+  { ruta: "/estudio", texto: "Estudio" },
+  { ruta: "/contacto", texto: "Contacto" },
+];
+
 function Navbar() {
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const [haBajado, setHaBajado] = useState(false);
+  const { pathname } = useLocation();
+  const cerrarMenu = () => setMenuAbierto(false);
+
+  const esInicio = pathname === "/";
+
+  // Escuchamos el scroll para saber si ya hemos bajado de la foto
+  useEffect(() => {
+    function alHacerScroll() {
+      setHaBajado(window.scrollY > 80);
+    }
+    alHacerScroll();
+    window.addEventListener("scroll", alHacerScroll);
+    // Al salir del componente quitamos el listener para no acumularlos
+    return () => window.removeEventListener("scroll", alHacerScroll);
+  }, []);
+
+  // Transparente solo en la portada, arriba del todo y con el menú cerrado
+  const transparente = esInicio && !haBajado && !menuAbierto;
+
+  let clases = "cabecera";
+  if (esInicio) clases += " cabecera--inicio";
+  if (transparente) clases += " cabecera--transparente";
+
   return (
-    <header className="cabecera">
+    <header className={clases}>
       <p className="cabecera__aviso">Primera clase de Reformer a 15 € · Carrer de Verdi 32, Gràcia</p>
 
       <div className="navbar">
         <nav className="navbar__lado">
-          <a href="#clases">Clases</a>
-          <a href="#primera-vez">Primera vez</a>
-          <a href="#horario">Horario</a>
+          {IZQUIERDA.map((enlace) => (
+            <NavLink key={enlace.ruta} to={enlace.ruta}>
+              {enlace.texto}
+            </NavLink>
+          ))}
         </nav>
 
-        <a href="#" className="navbar__logo">
+        <Link to="/" className="navbar__logo" onClick={cerrarMenu}>
           Malva
-        </a>
+        </Link>
 
         <nav className="navbar__lado navbar__lado--derecha">
-          <a href="#contacto">Contacto</a>
-          <a href="#horario" className="boton">
+          {DERECHA.map((enlace) => (
+            <NavLink key={enlace.ruta} to={enlace.ruta}>
+              {enlace.texto}
+            </NavLink>
+          ))}
+          <Link to="/horario" className={`boton ${transparente ? "boton--claro" : ""}`}>
             Reservar
-          </a>
+          </Link>
+          <button
+            className="navbar__menu"
+            onClick={() => setMenuAbierto(!menuAbierto)}
+            aria-expanded={menuAbierto}
+          >
+            {menuAbierto ? "Cerrar" : "Menú"}
+          </button>
         </nav>
       </div>
+
+      {/* Menú de móvil: solo se pinta si está abierto */}
+      {menuAbierto && (
+        <nav className="navbar__movil">
+          {[...IZQUIERDA, ...DERECHA].map((enlace) => (
+            <NavLink key={enlace.ruta} to={enlace.ruta} onClick={cerrarMenu}>
+              {enlace.texto}
+            </NavLink>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }

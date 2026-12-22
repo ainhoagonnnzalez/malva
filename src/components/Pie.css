@@ -27,6 +27,16 @@
   margin-bottom: 0.5rem;
 }
 
+.pie__enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pie__enlaces a:hover {
+  text-decoration: underline;
+}
+
 .pie__legal {
   grid-column: 1 / -1;
   padding-top: 1.5rem;

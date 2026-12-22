@@ -1,23 +1,26 @@
 // Horario.jsx
-// Pide las clases al backend, las filtra por día y permite reservar plaza.
+// Pide las clases al backend y permite reservar plaza.
+// - Sin props: pestañas por día (página Horario).
+// - Con la prop "tipo" (por ejemplo "Reformer"): solo esas clases, toda la semana, sin pestañas.
 import { useEffect, useState } from "react";
 import api from "../api";
 import "./Horario.css";
 
 const DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 
-function Horario() {
+function Horario({ tipo }) {
   const [clases, setClases] = useState([]);
   const [diaActivo, setDiaActivo] = useState("lunes");
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [aviso, setAviso] = useState("");
 
-  // Al cargar la sección, pedimos todas las clases una sola vez
+  // Pedimos las clases al cargar, y otra vez si cambia el tipo
   useEffect(() => {
     async function cargarClases() {
       try {
-        const respuesta = await api.get("/clases");
+        // params añade ?tipo=Reformer a la URL solo si tipo tiene valor
+        const respuesta = await api.get("/clases", { params: { tipo } });
         setClases(respuesta.data);
       } catch {
         setError("No se ha podido cargar el horario. ¿Está encendido el servidor?");
@@ -26,7 +29,7 @@ function Horario() {
       }
     }
     cargarClases();
-  }, []);
+  }, [tipo]);
 
   async function reservar(id) {
     setAviso("");
@@ -43,26 +46,24 @@ function Horario() {
     }
   }
 
-  const clasesDelDia = clases.filter((clase) => clase.dia === diaActivo);
+  // Con tipo enseñamos toda la semana; sin tipo, solo el día elegido
+  const clasesVisibles = tipo ? clases : clases.filter((clase) => clase.dia === diaActivo);
 
   return (
-    <section className="horario" id="horario">
-      <div className="horario__cabecera">
-        <h2 className="titular">Horario</h2>
-        <p>Reserva tu plaza aquí. Puedes cancelar sin coste hasta 12 horas antes de la clase.</p>
-      </div>
-
-      <div className="horario__dias">
-        {DIAS.map((dia) => (
-          <button
-            key={dia}
-            className={dia === diaActivo ? "activo" : ""}
-            onClick={() => setDiaActivo(dia)}
-          >
-            {dia}
-          </button>
-        ))}
-      </div>
+    <div className="horario">
+      {!tipo && (
+        <div className="horario__dias">
+          {DIAS.map((dia) => (
+            <button
+              key={dia}
+              className={dia === diaActivo ? "activo" : ""}
+              onClick={() => setDiaActivo(dia)}
+            >
+              {dia}
+            </button>
+          ))}
+        </div>
+      )}
 
       {aviso && <p className="horario__aviso">{aviso}</p>}
       {cargando && <p className="horario__estado">Cargando clases…</p>}
@@ -70,13 +71,16 @@ function Horario() {
 
       {!cargando && !error && (
         <ul className="horario__lista">
-          {clasesDelDia.length === 0 && <li className="horario__estado">No hay clases este día.</li>}
+          {clasesVisibles.length === 0 && <li className="horario__estado">No hay clases este día.</li>}
 
-          {clasesDelDia.map((clase) => {
+          {clasesVisibles.map((clase) => {
             const llena = clase.plazasLibres === 0;
             return (
               <li key={clase._id} className="horario__clase">
-                <span className="horario__hora">{clase.hora}</span>
+                <span className="horario__hora">
+                  {tipo && <small>{clase.dia}</small>}
+                  {clase.hora}
+                </span>
 
                 <div className="horario__info">
                   <h3>{clase.nombre}</h3>
@@ -103,7 +107,7 @@ function Horario() {
           })}
         </ul>
       )}
-    </section>
+    </div>
   );
 }
 

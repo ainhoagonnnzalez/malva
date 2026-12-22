@@ -1,5 +1,6 @@
 // PrimeraVez.jsx
 // Bloque malva que explica cómo es la primera clase, en tres pasos.
+import { Link } from "react-router";
 import "./PrimeraVez.css";
 
 const PASOS = [
@@ -19,10 +20,16 @@ const PASOS = [
 
 function PrimeraVez() {
   return (
-    <section className="primera-vez" id="primera-vez">
-      <h2 className="titular">
-        ¿Es tu <em>primera</em> vez?
-      </h2>
+    <section className="primera-vez">
+      <div className="primera-vez__titulo">
+        <h2 className="titular">
+          ¿Es tu <em>primera</em> vez?
+        </h2>
+        <Link to="/clases/mat" className="enlace">
+          Empieza por Mat
+        </Link>
+        <div className="primera-vez__foto" role="img" aria-label="Alumna arrodillada en el reformer"></div>
+      </div>
 
       <ol className="primera-vez__pasos">
         {PASOS.map((paso, indice) => (

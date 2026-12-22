@@ -1,6 +1,8 @@
 // Hero.jsx
-// Portada partida: texto sobre ciruela a la izquierda, foto del estudio a la derecha,
-// y una fila de datos concretos abajo.
+// Portada a pantalla completa: la foto, un velo suave y el nombre del estudio centrado.
+// La cabecera va encima, transparente (ver Navbar).
+// Debajo, una fila de datos concretos del estudio.
+import { Link } from "react-router";
 import "./Hero.css";
 
 const DATOS = [
@@ -11,30 +13,18 @@ const DATOS = [
 
 function Hero() {
   return (
-    <section className="hero">
-      <div className="hero__texto">
-        <p className="etiqueta">Estudio de pilates en Gràcia, Barcelona</p>
+    <>
+      <section className="hero" aria-label="Portada">
+        <div className="hero__texto">
+          <h1 className="hero__titular">Malva</h1>
+          <p className="hero__subtitulo">Estudio de pilates en Gràcia</p>
+          <p className="hero__intro">Reformer, Mat y Barre en grupos de ocho como máximo.</p>
 
-        <h1 className="hero__titular">
-          Pilates <em>en</em> grupos pequeños
-        </h1>
-
-        <p className="hero__intro">
-          Clases de Reformer, Mat y Barre con instructoras certificadas. Te corregimos la postura en cada
-          ejercicio porque nunca sois más de ocho.
-        </p>
-
-        <div className="hero__acciones">
-          <a href="#horario" className="boton boton--claro">
-            Ver horario y reservar
-          </a>
-          <a href="#primera-vez" className="enlace">
-            Es mi primera vez
-          </a>
+          <Link to="/horario" className="boton boton--claro">
+            Reservar clase
+          </Link>
         </div>
-      </div>
-
-      <div className="hero__foto" role="img" aria-label="Sala de reformer del estudio Malva"></div>
+      </section>
 
       <ul className="hero__datos">
         {DATOS.map((dato) => (
@@ -44,7 +34,7 @@ function Hero() {
           </li>
         ))}
       </ul>
-    </section>
+    </>
   );
 }
 
