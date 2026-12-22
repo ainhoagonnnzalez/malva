@@ -1,0 +1,178 @@
+/* Cuenta.css: páginas Entrar y Mis reservas */
+
+/* ---------- Entrar / crear cuenta ---------- */
+.cuenta {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 320px);
+  gap: 4rem;
+  align-items: start;
+}
+
+.cuenta__pestanas {
+  display: flex;
+  border-bottom: 1px solid var(--ciruela);
+  margin-bottom: 2rem;
+}
+
+.cuenta__pestanas button {
+  background: none;
+  border: none;
+  padding: 0.75rem 1.3rem;
+  color: var(--ciruela);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.cuenta__pestanas button.activo {
+  background: var(--ciruela);
+  color: var(--crema);
+}
+
+.cuenta__form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.3rem;
+}
+
+.cuenta__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.cuenta__form input {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ciruela);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ciruela);
+  padding: 0.6rem 0;
+  border-radius: 0;
+}
+
+.cuenta__form input:focus {
+  outline: none;
+  border-bottom-width: 2px;
+}
+
+.cuenta__form small {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.cuenta__error {
+  background: var(--malva);
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.cuenta__demo {
+  border-top: 1px solid var(--ciruela);
+  padding-top: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.cuenta__demo h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+/* Botón con aspecto de enlace subrayado */
+.enlace {
+  background: none;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  color: var(--ciruela);
+  font-size: 0.9rem;
+  padding: 0;
+}
+
+/* ---------- Mis reservas ---------- */
+.reservas {
+  list-style: none;
+}
+
+.reserva {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.reserva__cuando {
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.reserva__cuando small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.reserva__info h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.reserva__info p {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.reserva__confirmar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.reservas__vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.cuenta__salir {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 800px) {
+  .cuenta {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .cuenta__form input {
+    font-size: 16px; /* en iPhone, menos de 16px hace zoom al escribir */
+  }
+  .cuenta__form .boton {
+    width: 100%;
+    text-align: center;
+  }
+  .reserva {
+    grid-template-columns: 4.6rem 1fr;
+    gap: 0.6rem 1rem;
+  }
+  .reserva > .enlace,
+  .reserva__confirmar {
+    grid-column: 2;
+    justify-self: start;
+    flex-wrap: wrap;
+  }
+}

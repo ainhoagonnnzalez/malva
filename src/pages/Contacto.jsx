@@ -21,7 +21,11 @@ const PREGUNTAS = [
   },
   {
     pregunta: "¿Cómo cancelo una reserva?",
-    respuesta: "Hasta 12 horas antes sin coste. Si cancelas más tarde, la clase cuenta como hecha.",
+    respuesta: "Desde Mis reservas, hasta 12 horas antes y sin coste. Si cancelas más tarde, la clase cuenta como hecha.",
+  },
+  {
+    pregunta: "¿Cómo se paga?",
+    respuesta: "En recepción, el día de tu clase, con tarjeta o efectivo. En la web solo reservas la plaza.",
   },
 ];
 

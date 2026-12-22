@@ -4,6 +4,7 @@
 // En la portada la cabecera va transparente encima de la foto, y se vuelve crema al bajar.
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
+import { useSesion } from "../context/sesion";
 import "./Navbar.css";
 
 const IZQUIERDA = [
@@ -21,6 +22,11 @@ function Navbar() {
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [haBajado, setHaBajado] = useState(false);
   const { pathname } = useLocation();
+  const { usuaria } = useSesion();
+  // Con sesión, el enlace lleva a tus reservas; sin sesión, a entrar
+  const cuenta = usuaria
+    ? { ruta: "/mis-reservas", texto: "Mis reservas" }
+    : { ruta: "/entrar", texto: "Entrar" };
   const cerrarMenu = () => setMenuAbierto(false);
 
   const esInicio = pathname === "/";
@@ -71,6 +77,7 @@ function Navbar() {
               {enlace.texto}
             </NavLink>
           ))}
+          <NavLink to={cuenta.ruta}>{cuenta.texto}</NavLink>
           <Link to="/horario" className={`boton ${transparente ? "boton--claro" : ""}`} onClick={cerrarMenu}>
             Reservar
           </Link>
@@ -88,7 +95,7 @@ function Navbar() {
       {/* Menú de móvil: solo se pinta si está abierto */}
       {menuAbierto && (
         <nav className="navbar__movil">
-          {[...IZQUIERDA, ...DERECHA].map((enlace) => (
+          {[...IZQUIERDA, ...DERECHA, cuenta].map((enlace) => (
             <NavLink key={enlace.ruta} to={enlace.ruta} onClick={cerrarMenu}>
               {enlace.texto}
             </NavLink>

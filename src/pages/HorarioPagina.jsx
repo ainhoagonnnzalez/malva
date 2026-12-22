@@ -13,8 +13,8 @@ function HorarioPagina() {
           </>
         }>
         <p>
-          Elige el día y reserva tu plaza. Puedes cancelar sin coste hasta 12 horas antes. Los cuadrados te dicen
-          cuántas plazas quedan.
+          Elige el día y reserva tu plaza con tu cuenta. El pago se hace en recepción el día de la clase. Puedes
+          cancelar sin coste hasta 12 horas antes.
         </p>
       </CabeceraPagina>
 

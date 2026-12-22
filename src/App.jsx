@@ -11,6 +11,8 @@ import HorarioPagina from "./pages/HorarioPagina";
 import Precios from "./pages/Precios";
 import Estudio from "./pages/Estudio";
 import Contacto from "./pages/Contacto";
+import Entrar from "./pages/Entrar";
+import MisReservas from "./pages/MisReservas";
 import NoEncontrada from "./pages/NoEncontrada";
 // Al final: los ajustes de móvil ganan a los estilos de ordenador
 import "./movil.css";
@@ -29,6 +31,8 @@ function App() {
           <Route path="/precios" element={<Precios />} />
           <Route path="/estudio" element={<Estudio />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/entrar" element={<Entrar />} />
+          <Route path="/mis-reservas" element={<MisReservas />} />
           <Route path="*" element={<NoEncontrada />} />
         </Routes>
       </main>

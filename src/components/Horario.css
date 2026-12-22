@@ -31,6 +31,26 @@
   font-size: 0.9rem;
 }
 
+.horario__aviso a,
+.horario__nota a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Aviso suave cuando no hay sesión */
+.horario__nota {
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+}
+
+/* Botón de una clase que ya tienes reservada */
+.boton.boton--hecho {
+  background: var(--ciruela);
+  color: var(--crema);
+}
+
 .horario__estado {
   padding: 1.5rem 0;
 }
