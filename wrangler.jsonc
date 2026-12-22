@@ -1,0 +1,15 @@
+// wrangler.jsonc
+// Configuración para publicar el frontend en Cloudflare Workers (solo archivos estáticos).
+// Cloudflare sirve lo que hay en dist/ (lo que genera `npm run build`).
+{
+  "name": "malva",
+  // Dirección pública: malva.<tu-subdominio>.workers.dev
+  "workers_dev": true,
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./dist/",
+    // Si alguien entra directo a /clases/mat o recarga en /precios,
+    // Cloudflare devuelve index.html y React Router pinta la página correcta.
+    "not_found_handling": "single-page-application"
+  }
+}
