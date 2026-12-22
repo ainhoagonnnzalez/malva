@@ -132,7 +132,10 @@
   transition: transform 0.3s, opacity 0.7s ease-out;
 }
 
-.plan.visible:hover {
-  transform: translateY(-6px);
-  transition-delay: 0s; /* sin la espera de la entrada escalonada */
+/* Solo con ratón: en el móvil se activaba al deslizar el dedo */
+@media (hover: hover) {
+  .plan.visible:hover {
+    transform: translateY(-6px);
+    transition-delay: 0s; /* sin la espera de la entrada escalonada */
+  }
 }

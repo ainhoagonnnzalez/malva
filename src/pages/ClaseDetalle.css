@@ -141,10 +141,12 @@
   transition: transform 0.3s, color 0.2s;
 }
 
-.detalle__otra:hover span {
-  transform: translateX(8px);
-}
+@media (hover: hover) {
+  .detalle__otra:hover span {
+    transform: translateX(8px);
+  }
 
-.detalle__otra:hover small {
-  transform: translateX(-4px);
+  .detalle__otra:hover small {
+    transform: translateX(-4px);
+  }
 }

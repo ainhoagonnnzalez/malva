@@ -106,6 +106,7 @@
 @media (max-width: 800px) {
   .hero {
     height: 88vh;
+    height: 88svh; /* svh: no cambia cuando Safari esconde o enseña su barra al hacer scroll */
   }
   .hero__datos {
     grid-template-columns: 1fr;

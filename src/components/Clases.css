@@ -24,20 +24,21 @@
   height: 100%;
   background-size: cover;
   background-position: center;
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* Al pasar por la tarjeta la foto se acerca un poco */
-.clase:hover .clase__foto {
-  transform: scale(1.06);
 }
 
 .clase h3 {
   transition: transform 0.3s;
 }
 
-.clase:hover h3 {
-  transform: translateX(6px);
+/*
+  Solo en aparatos con ratón (hover: hover): en el móvil, al deslizar el dedo
+  por encima, el :hover se activaba y las tarjetas se movían mientras hacías scroll.
+  Las fotos ya no hacen zoom: al pasar la página con la rueda parecía que crecían solas.
+*/
+@media (hover: hover) {
+  .clase:hover h3 {
+    transform: translateX(6px);
+  }
 }
 
 /* Pestaña pegada a la foto, como las de la referencia */

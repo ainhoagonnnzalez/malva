@@ -74,12 +74,8 @@
 .persona__foto {
   height: 100%;
   background-size: cover;
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.persona:hover .persona__foto {
-  transform: scale(1.05);
-}
 
 /* Inicial en un círculo malva sobre la esquina de la foto */
 .persona__inicial {
@@ -98,9 +94,12 @@
   transition: background 0.3s, color 0.3s;
 }
 
-.persona:hover .persona__inicial {
-  background: var(--ciruela);
-  color: var(--malva);
+/* Solo con ratón: en el móvil el :hover se activa al deslizar el dedo */
+@media (hover: hover) {
+  .persona:hover .persona__inicial {
+    background: var(--ciruela);
+    color: var(--malva);
+  }
 }
 
 .persona h3 {
