@@ -8,17 +8,23 @@
   text-align: center;
   color: var(--crema);
 
-  background-image: url("/images/portada.jpg");
-  background-size: cover;
-  background-position: center;
+  overflow: hidden; /* la foto crece al entrar: que no se salga */
+  background: var(--ciruela); /* color mientras carga la foto */
 }
 
-/* Velo uniforme y suave para que el texto claro se lea sobre la foto */
+/*
+  Foto + velo en una capa aparte, para poder animarla con transform
+  sin tocar background-size (si no, en móviles altos la foto se repetía).
+  La primera capa es el velo oscuro; la segunda, la foto.
+*/
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(45, 20, 30, 0.32);
+  background:
+    linear-gradient(rgba(45, 20, 30, 0.32), rgba(45, 20, 30, 0.32)),
+    url("/images/portada.jpg") center / cover no-repeat;
+  animation: acercar 2.4s ease-out both;
 }
 
 .hero__texto {
@@ -112,10 +118,6 @@
   animation-delay: 0.45s;
 }
 
-/* La foto se acerca muy despacio al entrar */
-.hero {
-  animation: acercar 2.4s ease-out both;
-}
 
 @keyframes subir {
   from {
@@ -124,17 +126,18 @@
   }
 }
 
+/* La foto empieza un poco más grande y se coloca despacio */
 @keyframes acercar {
   from {
-    background-size: 112%;
+    transform: scale(1.1);
   }
   to {
-    background-size: 100%;
+    transform: scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero,
+  .hero::before,
   .hero__texto > * {
     animation: none;
   }

@@ -32,3 +32,10 @@
   font-size: clamp(2.8rem, 7vw, 6rem);
   line-height: 0.95;
 }
+
+/* En móvil el título ocupa dos líneas: más aire para que el círculo no pise la de arriba */
+@media (max-width: 800px) {
+  .cabecera-pagina__titular {
+    line-height: 1.12;
+  }
+}
