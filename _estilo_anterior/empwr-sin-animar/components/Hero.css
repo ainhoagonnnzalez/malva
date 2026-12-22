@@ -1,0 +1,99 @@
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center; /* centra el texto en horizontal y vertical */
+  height: 100vh; /* toda la pantalla: la cabecera va encima, transparente */
+  min-height: 600px;
+  padding: 2rem var(--margen);
+  text-align: center;
+  color: var(--crema);
+
+  background-image: url("/images/portada.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Velo uniforme y suave para que el texto claro se lea sobre la foto */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(45, 20, 30, 0.32);
+}
+
+.hero__texto {
+  position: relative; /* queda por encima del velo */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  max-width: 760px;
+}
+
+.hero__titular {
+  font-family: var(--titulos);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(4.2rem, 12vw, 9.5rem);
+  line-height: 0.9;
+}
+
+.hero__subtitulo {
+  font-family: var(--titulos);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.hero__intro {
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Fila de datos debajo de la portada */
+.hero__datos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  border-bottom: 1px solid var(--linea);
+}
+
+.hero__datos li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 1.4rem var(--margen);
+  border-right: 1px solid var(--linea);
+  font-size: 0.85rem;
+}
+
+.hero__datos li:last-child {
+  border-right: none;
+}
+
+.hero__datos strong {
+  font-family: var(--titulos);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    height: 88vh;
+  }
+  .hero__datos {
+    grid-template-columns: 1fr;
+  }
+  .hero__datos li {
+    border-right: none;
+    border-bottom: 1px solid var(--linea);
+    padding: 1rem var(--margen);
+  }
+}

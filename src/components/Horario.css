@@ -51,6 +51,9 @@
 
 .horario__hora {
   font-family: var(--titulos);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   font-size: 1.5rem;
   line-height: 1.1;
 }

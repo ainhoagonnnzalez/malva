@@ -58,7 +58,9 @@
 
 .contacto__gracias h2 {
   font-family: var(--titulos);
-  font-weight: 400;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   font-size: 1.8rem;
 }
 
@@ -112,6 +114,9 @@
 .preguntas summary::after {
   content: "+";
   font-family: var(--titulos);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   font-size: 1.3rem;
   line-height: 1;
 }

@@ -5,7 +5,9 @@
 }
 
 .detalle__foto {
-  min-height: 640px;
+  min-height: 600px;
+  margin: 2rem 0 2rem var(--margen); /* separada del borde para que se vean las esquinas */
+  border-radius: var(--radio);
   background-size: cover;
   background-position: center;
 }
@@ -63,7 +65,9 @@
 
 .detalle__listas h2 {
   font-family: var(--titulos);
-  font-weight: 400;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   font-size: 1.7rem;
   margin-bottom: 1rem;
 }
@@ -100,7 +104,10 @@
 
 .detalle__otra span {
   font-family: var(--titulos);
-  font-size: 2.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 1.8rem;
   line-height: 1;
 }
 
@@ -116,8 +123,28 @@
   }
   .detalle__foto {
     min-height: 340px;
+    margin: 1.2rem var(--margen) 0;
   }
   .detalle__texto {
     padding: 2.5rem var(--margen);
   }
+}
+
+/* El título de la clase, más grande y con su subrayado */
+.detalle__titular {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  margin-bottom: 0.4rem;
+}
+
+.detalle__otra span,
+.detalle__otra small {
+  transition: transform 0.3s, color 0.2s;
+}
+
+.detalle__otra:hover span {
+  transform: translateX(8px);
+}
+
+.detalle__otra:hover small {
+  transform: translateX(-4px);
 }

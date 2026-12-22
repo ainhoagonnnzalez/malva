@@ -4,28 +4,33 @@ import { Link } from "react-router";
 import Hero from "../components/Hero";
 import Clases from "../components/Clases";
 import PrimeraVez from "../components/PrimeraVez";
+import Banda from "../components/Banda";
+import Aparecer from "../components/Aparecer";
 import "./Inicio.css";
 
 function Inicio() {
   return (
     <>
       <Hero />
+      <Banda />
 
       <section className="seccion">
-        <div className="seccion__cabecera">
-          <h2 className="titular">Nuestras clases</h2>
+        <Aparecer className="seccion__cabecera">
+          <h2 className="titular">
+            Nuestras <span className="circulo">clases</span>
+          </h2>
           <p>Tres disciplinas, un mismo método. Si no sabes cuál elegir, empieza por Mat o por un Reformer de iniciación.</p>
-        </div>
+        </Aparecer>
         <Clases />
       </section>
 
       <PrimeraVez />
 
-      <section className="inicio-precios seccion">
+      <Aparecer como="section" className="inicio-precios seccion">
         <div>
           <p className="etiqueta">Precios</p>
           <h2 className="titular">
-            Desde <em>solo</em> 15 €
+            Desde <span className="circulo">15 €</span>
           </h2>
         </div>
         <div className="inicio-precios__texto">
@@ -37,7 +42,7 @@ function Inicio() {
             Ver todos los precios
           </Link>
         </div>
-      </section>
+      </Aparecer>
     </>
   );
 }

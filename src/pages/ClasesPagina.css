@@ -18,7 +18,9 @@
 
 .niveles__lista h3 {
   font-family: var(--titulos);
-  font-weight: 400;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   font-size: 1.5rem;
   margin-bottom: 0.4rem;
 }

@@ -57,9 +57,16 @@
 }
 
 /* NavLink añade la clase "active" al enlace de la página en la que estás */
-.navbar__lado a.active {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* Línea bajo cada enlace que crece desde la izquierda al pasar el ratón */
+.navbar__lado a:not(.boton) {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.3s;
+}
+
+.navbar__lado a:not(.boton):hover,
+.navbar__lado a.active:not(.boton) {
+  background-size: 100% 1px;
 }
 
 .navbar__lado .boton {
@@ -68,7 +75,10 @@
 
 .navbar__logo {
   font-family: var(--titulos);
-  font-size: 1.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 1.6rem;
   line-height: 1;
 }
 

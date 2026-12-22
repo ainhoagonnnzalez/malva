@@ -2,6 +2,8 @@
 // Formulario de contacto (de momento solo en el navegador), datos y preguntas frecuentes.
 import { useState } from "react";
 import CabeceraPagina from "../components/CabeceraPagina";
+import Banda from "../components/Banda";
+import Aparecer from "../components/Aparecer";
 import "./Contacto.css";
 
 const PREGUNTAS = [
@@ -44,9 +46,15 @@ function Contacto() {
 
   return (
     <>
-      <CabeceraPagina etiqueta="Contacto" titulo="Contacto">
+      <CabeceraPagina etiqueta="Contacto" titulo={
+          <>
+            <em>Hablemos</em>
+          </>
+        }>
         <p>Escríbenos o pásate por recepción. Respondemos en menos de 24 horas laborables.</p>
       </CabeceraPagina>
+
+      <Banda frases={["Carrer de Verdi 32", "Gràcia", "Metro Fontana L3", "@malva.pilates"]} pequena />
 
       <section className="contacto seccion">
         {enviado ? (
@@ -86,7 +94,7 @@ function Contacto() {
           </form>
         )}
 
-        <aside className="contacto__datos">
+        <Aparecer como="aside" className="contacto__datos" retraso={0.12}>
           <div>
             <h3>Dirección</h3>
             <p>
@@ -111,11 +119,13 @@ function Contacto() {
               @malva.pilates
             </p>
           </div>
-        </aside>
+        </Aparecer>
       </section>
 
       <section className="seccion preguntas">
-        <h2 className="titular">Preguntas frecuentes</h2>
+        <h2 className="titular">
+          Preguntas <em>frecuentes</em>
+        </h2>
         <div>
           {PREGUNTAS.map((item) => (
             // details/summary: desplegable nativo de HTML, sin useState

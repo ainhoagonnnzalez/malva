@@ -19,6 +19,7 @@
   max-width: 340px;
   aspect-ratio: 4 / 5;
   margin-top: 1rem;
+  border-radius: var(--radio);
   background-image: url("/images/vertical3.jpg");
   background-size: cover;
   background-position: center 40%;
@@ -39,6 +40,9 @@
 
 .primera-vez__numero {
   font-family: var(--titulos);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   font-size: 1.6rem;
   line-height: 1.1;
 }

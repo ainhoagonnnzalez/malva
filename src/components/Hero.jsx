@@ -17,7 +17,9 @@ function Hero() {
       <section className="hero" aria-label="Portada">
         <div className="hero__texto">
           <h1 className="hero__titular">Malva</h1>
-          <p className="hero__subtitulo">Estudio de pilates en Gràcia</p>
+          <p className="hero__subtitulo">
+            Pilates en <span className="subrayado">Gràcia</span>
+          </p>
           <p className="hero__intro">Reformer, Mat y Barre en grupos de ocho como máximo.</p>
 
           <Link to="/horario" className="boton boton--claro">

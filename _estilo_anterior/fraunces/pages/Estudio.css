@@ -1,0 +1,92 @@
+.espacio {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 0.9fr;
+  gap: 2rem;
+  align-items: end;
+}
+
+.espacio__foto {
+  background-size: cover;
+  background-position: center;
+}
+
+.espacio__foto--1 {
+  aspect-ratio: 3 / 4;
+  background-image: url("/images/vertical2.jpg");
+}
+
+.espacio__foto--2 {
+  aspect-ratio: 4 / 5;
+  background-image: url("/images/horizontal3.jpg");
+  background-position: 30% center; /* la alumna está a la izquierda de la foto */
+}
+
+.espacio__texto h2 {
+  font-family: var(--titulos);
+  font-weight: 400;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.espacio__texto p {
+  margin-bottom: 1.4rem;
+}
+
+.espacio__texto ul {
+  list-style: none;
+  border-top: 1px solid var(--ciruela);
+}
+
+.espacio__texto li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linea);
+  font-size: 0.9rem;
+}
+
+.equipo {
+  background: var(--malva-claro);
+}
+
+.equipo__lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.persona {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.persona__inicial {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  background: var(--malva);
+  font-family: var(--titulos);
+  font-size: 5rem;
+  margin-bottom: 0.8rem;
+}
+
+.persona h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.persona__rol {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  .espacio,
+  .equipo__lista {
+    grid-template-columns: 1fr;
+  }
+  .persona__inicial {
+    aspect-ratio: 16 / 9;
+    font-size: 5rem;
+  }
+}

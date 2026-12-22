@@ -26,3 +26,9 @@
     justify-self: start;
   }
 }
+
+/* En las páginas interiores el título es más grande que el de las secciones */
+.cabecera-pagina__titular {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 0.95;
+}

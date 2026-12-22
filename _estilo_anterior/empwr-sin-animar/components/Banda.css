@@ -1,0 +1,50 @@
+.banda {
+  overflow: hidden; /* esconde lo que se sale por los lados */
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.banda__pista {
+  display: flex;
+  width: max-content; /* tan ancha como todo el texto */
+  animation: desplazar 30s linear infinite;
+}
+
+.banda__grupo {
+  display: flex;
+}
+
+.banda__grupo > span {
+  font-family: var(--titulos);
+  font-weight: 700;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--malva);
+  white-space: nowrap;
+}
+
+.banda__estrella {
+  display: inline-block;
+  margin: 0 0.4em;
+  font-size: 0.7em;
+  vertical-align: 0.12em;
+}
+
+/* Movemos la pista la mitad de su ancho: justo una copia del texto */
+@keyframes desplazar {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Si la persona tiene activado "reducir movimiento" en su sistema, la paramos */
+@media (prefers-reduced-motion: reduce) {
+  .banda__pista {
+    animation: none;
+  }
+}

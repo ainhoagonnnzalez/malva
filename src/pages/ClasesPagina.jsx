@@ -2,6 +2,8 @@
 // Todas las disciplinas y una explicación de los niveles.
 import CabeceraPagina from "../components/CabeceraPagina";
 import Clases from "../components/Clases";
+import Banda from "../components/Banda";
+import Aparecer from "../components/Aparecer";
 import "./ClasesPagina.css";
 
 const NIVELES = [
@@ -22,25 +24,33 @@ const NIVELES = [
 function ClasesPagina() {
   return (
     <>
-      <CabeceraPagina etiqueta="Clases" titulo="Nuestras clases">
+      <CabeceraPagina etiqueta="Clases" titulo={
+          <>
+            Nuestras <span className="circulo">clases</span>
+          </>
+        }>
         <p>
           Todas las clases son en grupos pequeños y las dan instructoras certificadas. Pulsa en una para ver en
           qué consiste, para quién es y cuándo hay plazas.
         </p>
       </CabeceraPagina>
 
+      <Banda frases={["Reformer", "Mat", "Barre", "Grupos de 8", "Todos los niveles"]} pequena />
+
       <section className="seccion">
         <Clases />
       </section>
 
       <section className="niveles seccion">
-        <h2 className="titular">Niveles</h2>
+        <h2 className="titular">
+          Tres <em>niveles</em>
+        </h2>
         <ul className="niveles__lista">
-          {NIVELES.map((nivel) => (
-            <li key={nivel.nombre}>
+          {NIVELES.map((nivel, i) => (
+            <Aparecer como="li" key={nivel.nombre} retraso={i * 0.12}>
               <h3>{nivel.nombre}</h3>
               <p>{nivel.texto}</p>
-            </li>
+            </Aparecer>
           ))}
         </ul>
       </section>

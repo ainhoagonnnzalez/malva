@@ -1,0 +1,66 @@
+.clases__lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.clase {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.clase__foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radio);
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.2s;
+}
+
+.clase__foto:hover {
+  opacity: 0.9;
+}
+
+/* Pestaña pegada a la foto, como las de la referencia */
+.clase__nivel {
+  background: var(--malva);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.8rem;
+  margin-top: 0.4rem;
+  border-radius: 4px;
+}
+
+.clase h3 {
+  font-family: var(--titulos);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-top: 0.4rem;
+}
+
+.clase__datos {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.clase p:not(.clase__datos) {
+  max-width: 360px;
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 900px) {
+  .clases__lista {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .clase__foto {
+    aspect-ratio: 4 / 3;
+  }
+}

@@ -6,6 +6,7 @@
 }
 
 .espacio__foto {
+  border-radius: var(--radio);
   background-size: cover;
   background-position: center;
 }
@@ -23,7 +24,9 @@
 
 .espacio__texto h2 {
   font-family: var(--titulos);
-  font-weight: 400;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   font-size: 1.8rem;
   margin-bottom: 1rem;
 }
@@ -64,7 +67,11 @@
   display: grid;
   place-items: center;
   background: var(--malva);
+  border-radius: var(--radio);
   font-family: var(--titulos);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
   font-size: 5rem;
   margin-bottom: 0.8rem;
 }
@@ -89,4 +96,14 @@
     aspect-ratio: 16 / 9;
     font-size: 5rem;
   }
+}
+
+/* La inicial de cada instructora cambia de color al pasar el ratón */
+.persona__inicial {
+  transition: background 0.3s, color 0.3s;
+}
+
+.persona:hover .persona__inicial {
+  background: var(--ciruela);
+  color: var(--malva);
 }

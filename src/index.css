@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap");
 
 /* index.css: paleta, tipografías y estilos que comparte toda la web */
 
@@ -9,10 +9,11 @@
   --ciruela: #4a1f2e;
   --linea: rgba(74, 31, 46, 0.18);
 
-  --titulos: "Fraunces", Georgia, serif;
+  --titulos: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --sans: "DM Sans", system-ui, sans-serif;
 
   --margen: clamp(1.2rem, 4vw, 3.5rem); /* margen lateral de todas las secciones */
+  --radio: 14px; /* esquinas redondeadas de las fotos */
 }
 
 *,
@@ -52,18 +53,59 @@ button {
   cursor: pointer;
 }
 
-/* Titular de sección: serif fina, en minúsculas, como la referencia */
+/* Titular de sección: palo seco grueso y en mayúsculas */
 .titular {
   font-family: var(--titulos);
-  font-weight: 300;
-  font-size: clamp(2.6rem, 5.5vw, 4.6rem);
-  line-height: 1;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
-/* Palabra en cursiva dentro de un titular */
-.titular em {
-  font-style: italic;
+/*
+  Detalles dibujados a mano sobre una palabra:
+  <em> dentro de un titular  -> subrayado
+  <span className="circulo"> -> rodeado con un círculo
+  Usamos mask-image: el SVG hace de "plantilla" y el color sale de currentColor,
+  así el trazo es del mismo color que el texto (ciruela o crema).
+*/
+.titular em,
+.subrayado {
+  position: relative;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.titular em::after,
+.subrayado::after {
+  content: "";
+  animation: dibujar 0.8s 0.5s ease-out both; /* el trazo se "dibuja" de izquierda a derecha */
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.16em;
+  height: 0.26em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 50 5, 120 4, 197 8 M24 17 C 80 12, 140 11, 182 13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 50 5, 120 4, 197 8 M24 17 C 80 12, 140 11, 182 13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.circulo {
+  position: relative;
+  white-space: nowrap;
+  margin: 0 0.18em; /* deja aire para que el círculo no pise las palabras de al lado */
+}
+
+.circulo::after {
+  content: "";
+  animation: dibujar 0.9s 0.5s ease-out both;
+  position: absolute;
+  inset: -0.2em -0.24em -0.14em -0.24em;
+  background: currentColor;
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M36 9 C 95 0, 192 6, 196 29 C 199 50, 120 58, 62 55 C 14 52, 2 38, 7 25 C 13 12, 45 5, 80 4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M36 9 C 95 0, 192 6, 196 29 C 199 50, 120 58, 62 55 C 14 52, 2 38, 7 25 C 13 12, 45 5, 80 4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 /* Texto pequeño que acompaña a un titular: "Horario · semana del 22 dic" */
@@ -73,18 +115,32 @@ button {
   letter-spacing: 0.02em;
 }
 
-/* Botón: cápsula con borde fino, se rellena al pasar el ratón */
+/* Botón: rectángulo con borde fino, texto pequeño en mayúsculas */
 .boton {
   display: inline-block;
   background: transparent;
   color: var(--ciruela);
   border: 1px solid var(--ciruela);
-  border-radius: 999px; /* bordes totalmente redondos */
-  padding: 0.65rem 1.7rem;
-  font-size: 0.85rem;
-  font-weight: 500;
+  border-radius: 4px;
+  padding: 0.75rem 1.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-align: center;
   transition: background 0.2s, color 0.2s;
+}
+
+/* Los botones que llevan a otra página, con flecha */
+a.boton::after {
+  content: "→";
+  display: inline-block; /* para poder moverla con transform */
+  margin-left: 0.45em;
+  transition: transform 0.25s;
+}
+
+a.boton:hover::after {
+  transform: translateX(4px); /* la flecha empuja un poco hacia delante */
 }
 
 .boton:hover {
@@ -151,5 +207,50 @@ button {
   }
   .seccion__cabecera > p {
     justify-self: start;
+  }
+}
+
+/* ---------- Movimiento ---------- */
+
+/* Recorta el trazo (subrayado o círculo) y lo va descubriendo */
+@keyframes dibujar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Bloques que entran al hacer scroll (componente Aparecer) */
+.aparecer {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.aparecer.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Si el trazo está dentro de un bloque que aún no se ve, esperamos a que aparezca */
+.aparecer:not(.visible) .circulo::after,
+.aparecer:not(.visible) .subrayado::after,
+.aparecer:not(.visible) .titular em::after {
+  animation-play-state: paused;
+}
+
+/* Quien tenga "reducir movimiento" activado lo ve todo quieto y visible */
+@media (prefers-reduced-motion: reduce) {
+  .aparecer {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .titular em::after,
+  .subrayado::after,
+  .circulo::after {
+    animation: none;
   }
 }
