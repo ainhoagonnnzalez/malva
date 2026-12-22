@@ -71,8 +71,10 @@
   background: var(--malva);
 }
 
+/* Igual que en las clases: la foto rellena el marco sin decidir su altura */
 .persona__foto {
-  height: 100%;
+  position: absolute;
+  inset: 0;
   background-size: cover;
 }
 
