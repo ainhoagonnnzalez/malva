@@ -58,9 +58,17 @@ function Estudio() {
         <div className="equipo__lista">
           {EQUIPO.map((persona, i) => (
             <Aparecer como="article" key={persona.nombre} className="persona" retraso={i * 0.12}>
-              {/* Sin fotos del equipo: usamos la inicial como marca */}
-              <div className="persona__inicial" aria-hidden="true">
-                {persona.nombre[0]}
+              {/* Marco que recorta + foto dentro, como en las tarjetas de clases */}
+              <div className="persona__marco">
+                <div
+                  className="persona__foto"
+                  style={{ backgroundImage: `url(${persona.foto})`, backgroundPosition: persona.enfoque }}
+                  role="img"
+                  aria-label={`Retrato de ${persona.nombre}`}
+                ></div>
+                <span className="persona__inicial" aria-hidden="true">
+                  {persona.nombre[0]}
+                </span>
               </div>
               <h3>{persona.nombre}</h3>
               <p className="persona__rol">{persona.rol}</p>

@@ -62,18 +62,45 @@
   gap: 0.4rem;
 }
 
+.persona__marco {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radio);
+  overflow: hidden; /* la foto crece al pasar el ratón sin salirse */
+  margin-bottom: 0.8rem;
+  background: var(--malva);
+}
+
+.persona__foto {
+  height: 100%;
+  background-size: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.persona:hover .persona__foto {
+  transform: scale(1.05);
+}
+
+/* Inicial en un círculo malva sobre la esquina de la foto */
 .persona__inicial {
-  aspect-ratio: 16 / 10;
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  width: 3rem;
+  height: 3rem;
   display: grid;
   place-items: center;
+  border-radius: 50%;
   background: var(--malva);
-  border-radius: var(--radio);
   font-family: var(--titulos);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  font-size: 5rem;
-  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+.persona:hover .persona__inicial {
+  background: var(--ciruela);
+  color: var(--malva);
 }
 
 .persona h3 {
@@ -92,18 +119,7 @@
   .equipo__lista {
     grid-template-columns: 1fr;
   }
-  .persona__inicial {
-    aspect-ratio: 16 / 9;
-    font-size: 5rem;
+  .persona__marco {
+    aspect-ratio: 4 / 4.5;
   }
-}
-
-/* La inicial de cada instructora cambia de color al pasar el ratón */
-.persona__inicial {
-  transition: background 0.3s, color 0.3s;
-}
-
-.persona:hover .persona__inicial {
-  background: var(--ciruela);
-  color: var(--malva);
 }
