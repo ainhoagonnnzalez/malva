@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Sans:wght@400;500;700&display=swap");
+
+/* index.css: paleta, tipografías y estilos que comparte toda la web */
+
+:root {
+  --malva: #d9b8c4;
+  --malva-claro: #f1e4e8;
+  --crema: #f7f2ec;
+  --ciruela: #4a1f2e;
+  --linea: rgba(74, 31, 46, 0.25);
+
+  --serif: "Bodoni Moda", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--crema);
+  color: var(--ciruela);
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Titulares enormes de cada sección */
+.titular {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+/* Palabra en cursiva dentro de un titular: <em>con</em> */
+.titular em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Botón principal: bloque ciruela, se vacía al pasar el ratón */
+.boton {
+  display: inline-block;
+  background: var(--ciruela);
+  color: var(--crema);
+  border: 1px solid var(--ciruela);
+  padding: 0.9rem 2rem;
+  font-size: 0.95rem;
+  transition: background 0.25s, color 0.25s;
+}
+
+.boton:hover {
+  background: transparent;
+  color: var(--ciruela);
+}
+
+.boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

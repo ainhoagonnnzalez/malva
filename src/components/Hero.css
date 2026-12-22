@@ -1,0 +1,70 @@
+.hero {
+  position: relative;
+}
+
+.hero__fotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 100%; /* la fila mide lo mismo que la portada */
+  height: calc(100vh - 70px); /* toda la pantalla menos la navbar */
+  min-height: 520px;
+  overflow: hidden; /* si una foto es más alta, no invade la sección siguiente */
+}
+
+.hero__foto {
+  background-size: cover; /* la foto llena su mitad sin deformarse */
+  background-position: center;
+}
+
+/* Las fotos están en public/fotos, por eso la ruta empieza por / */
+.hero__foto--1 {
+  background-image: url("/fotos/hero-1.jpg");
+}
+
+.hero__foto--2 {
+  background-image: url("/fotos/hero-2.jpg");
+}
+
+.hero__texto {
+  position: absolute;
+  left: 2.5rem;
+  right: 2.5rem;
+  bottom: 2.5rem;
+  color: var(--crema);
+  max-width: 900px;
+}
+
+.hero__texto .titular {
+  text-shadow: 0 2px 30px rgba(74, 31, 46, 0.35);
+}
+
+.hero__texto p {
+  margin: 1.2rem 0 1.8rem;
+  max-width: 420px;
+  font-size: 1.05rem;
+}
+
+.hero__texto .boton {
+  background: var(--crema);
+  color: var(--ciruela);
+  border-color: var(--crema);
+}
+
+.hero__texto .boton:hover {
+  background: transparent;
+  color: var(--crema);
+}
+
+@media (max-width: 700px) {
+  .hero__fotos {
+    grid-template-columns: 1fr;
+  }
+  /* En móvil solo se ve la primera foto */
+  .hero__foto--2 {
+    display: none;
+  }
+  .hero__texto {
+    left: 1.2rem;
+    right: 1.2rem;
+  }
+}
