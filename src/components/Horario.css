@@ -1,10 +1,19 @@
 .horario {
-  background: var(--malva);
-  padding: 6rem 2.5rem;
+  padding: 6rem var(--margen);
+  border-top: 1px solid var(--linea);
 }
 
-.horario .titular {
-  margin-bottom: 3rem;
+.horario__cabecera {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.horario__cabecera p {
+  max-width: 420px;
+  justify-self: end;
 }
 
 /* Pestañas de los días */
@@ -12,16 +21,20 @@
   display: flex;
   flex-wrap: wrap;
   border-bottom: 1px solid var(--ciruela);
-  margin-bottom: 1.5rem;
 }
 
 .horario__dias button {
   background: none;
   border: none;
-  padding: 0.8rem 1.4rem;
+  padding: 0.75rem 1.3rem;
   color: var(--ciruela);
   text-transform: capitalize;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.horario__dias button:hover {
+  background: var(--malva-claro);
 }
 
 .horario__dias button.activo {
@@ -30,13 +43,14 @@
 }
 
 .horario__aviso {
-  background: var(--crema);
-  padding: 0.9rem 1.2rem;
-  margin-bottom: 1.5rem;
+  background: var(--malva);
+  padding: 0.8rem 1.1rem;
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
 }
 
-.horario__error {
-  font-weight: 700;
+.horario__estado {
+  padding: 1.5rem 0;
 }
 
 .horario__lista {
@@ -46,52 +60,79 @@
 /* Cada clase es una fila: hora | info | plazas | botón */
 .horario__clase {
   display: grid;
-  grid-template-columns: 90px 1fr auto auto;
+  grid-template-columns: 80px 1fr 180px 130px;
   align-items: center;
-  gap: 2rem;
-  padding: 1.4rem 0;
+  gap: 1.5rem;
+  padding: 1.2rem 0;
   border-bottom: 1px solid var(--linea);
 }
 
 .horario__hora {
-  font-family: var(--serif);
-  font-size: 1.8rem;
+  font-family: var(--titulos);
+  font-size: 1.5rem;
 }
 
 .horario__info h3 {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 .horario__info p {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
 }
 
 .horario__plazas {
-  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
-.horario__plazas.llena {
-  text-decoration: line-through;
-  opacity: 0.6;
+.horario__cuadros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
 }
 
-.horario__vacio {
-  padding: 1.5rem 0;
+.horario__cuadros span {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--ciruela);
 }
 
-@media (max-width: 700px) {
+.horario__cuadros span.ocupada {
+  background: var(--ciruela);
+}
+
+.horario__plazas small {
+  font-size: 0.75rem;
+}
+
+.horario__clase .boton {
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
   .horario {
-    padding: 4rem 1.2rem;
+    padding: 4rem var(--margen);
+  }
+  .horario__cabecera {
+    grid-template-columns: 1fr;
+  }
+  .horario__cabecera p {
+    justify-self: start;
   }
   .horario__clase {
-    grid-template-columns: 70px 1fr;
+    grid-template-columns: 60px 1fr;
     gap: 0.8rem 1rem;
   }
   .horario__plazas,
   .horario__clase .boton {
     grid-column: 2;
+  }
+  .horario__clase .boton {
+    width: auto;
     justify-self: start;
   }
 }

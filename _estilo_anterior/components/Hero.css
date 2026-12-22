@@ -1,0 +1,55 @@
+.hero {
+  position: relative;
+  height: calc(100vh - 70px); /* toda la pantalla menos la navbar */
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.hero__foto {
+  position: absolute;
+  inset: 0; /* ocupa toda la portada */
+  background-image: url("/images/portada.jpg");
+  background-size: cover; /* llena el espacio sin deformarse */
+  background-position: center;
+}
+
+/* Velo ciruela de abajo arriba para que el texto blanco se lea sobre cualquier foto */
+.hero__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(74, 31, 46, 0.65), rgba(74, 31, 46, 0) 60%);
+}
+
+.hero__texto {
+  position: absolute;
+  left: 2.5rem;
+  right: 2.5rem;
+  bottom: 2.5rem;
+  color: var(--crema);
+  max-width: 900px;
+}
+
+.hero__texto p {
+  margin: 1.2rem 0 1.8rem;
+  max-width: 420px;
+  font-size: 1.05rem;
+}
+
+.hero__texto .boton {
+  background: var(--crema);
+  color: var(--ciruela);
+  border-color: var(--crema);
+}
+
+.hero__texto .boton:hover {
+  background: transparent;
+  color: var(--crema);
+}
+
+@media (max-width: 700px) {
+  .hero__texto {
+    left: 1.2rem;
+    right: 1.2rem;
+  }
+}

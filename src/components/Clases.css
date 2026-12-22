@@ -1,62 +1,87 @@
 .clases {
+  padding: 6rem var(--margen);
+}
+
+/* Titular a la izquierda y texto corto a la derecha */
+.clases__cabecera {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: var(--malva-claro);
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  margin-bottom: 2.5rem;
   border-bottom: 1px solid var(--linea);
 }
 
-.clases__columna {
+.clases__cabecera p {
+  max-width: 420px;
+  justify-self: end;
+}
+
+.clases__lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.clase {
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--linea);
+  align-items: flex-start;
+  gap: 0.6rem;
 }
 
-.clases__columna:last-child {
-  border-right: none;
+.clase__foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-size: cover;
+  background-position: center;
 }
 
-.clases__contenido {
-  flex: 1;
-  padding: 4rem 2.5rem;
-  text-align: center;
+/* Pestaña pegada a la foto, como las de la referencia */
+.clase__nivel {
+  background: var(--malva);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.8rem;
+  margin-top: -0.6rem; /* sube hasta tocar la foto */
 }
 
-.clases__contenido h3 {
-  font-family: var(--serif);
+.clase h3 {
+  font-family: var(--titulos);
   font-weight: 400;
-  font-size: 2.6rem;
-  margin-bottom: 1.2rem;
+  font-size: 1.9rem;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
 }
 
-.clases__contenido p {
-  max-width: 300px;
-  margin: 0 auto;
-  font-size: 0.95rem;
+.clase__datos {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.7;
 }
 
-.clases__boton {
-  display: block;
-  padding: 1.1rem;
-  text-align: center;
-  background: var(--ciruela);
-  color: var(--crema);
-  font-size: 0.9rem;
-  transition: background 0.25s;
+.clase p:not(.clase__datos) {
+  max-width: 360px;
+  margin-bottom: 0.6rem;
 }
 
-.clases__boton:hover {
-  background: #6a3044;
-}
-
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .clases {
+    padding: 4rem var(--margen);
+  }
+  .clases__cabecera {
     grid-template-columns: 1fr;
   }
-  .clases__columna {
-    border-right: none;
-    border-bottom: 1px solid var(--linea);
+  .clases__cabecera p {
+    justify-self: start;
   }
-  .clases__contenido {
-    padding: 2.5rem 1.5rem;
+  .clases__lista {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .clase__foto {
+    aspect-ratio: 4 / 3;
   }
 }

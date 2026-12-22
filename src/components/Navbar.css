@@ -1,58 +1,60 @@
-.navbar {
+.cabecera {
   position: sticky;
   top: 0;
   z-index: 10;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr; /* lado - logo - lado */
-  align-items: center;
-  padding: 1.1rem 2.5rem;
   background: var(--crema);
   border-bottom: 1px solid var(--linea);
 }
 
+.cabecera__aviso {
+  background: var(--ciruela);
+  color: var(--crema);
+  text-align: center;
+  font-size: 0.75rem;
+  padding: 0.45rem var(--margen);
+}
+
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* lado - logo - lado */
+  align-items: center;
+  padding: 0.9rem var(--margen);
+}
+
 .navbar__lado {
   display: flex;
-  gap: 2.5rem;
-  font-size: 0.9rem;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.85rem;
 }
 
 .navbar__lado--derecha {
   justify-content: flex-end;
-  align-items: center;
 }
 
-.navbar__lado a:hover {
+.navbar__lado a:not(.boton):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
+.navbar__lado .boton {
+  padding: 0.55rem 1.2rem;
+}
+
 .navbar__logo {
-  font-family: var(--serif);
-  font-size: 2rem;
-  letter-spacing: 0.02em;
+  font-family: var(--titulos);
+  font-size: 1.9rem;
+  line-height: 1;
 }
 
-.navbar__reservar {
-  background: var(--ciruela);
-  color: var(--crema);
-  padding: 0.5rem 1.2rem;
-}
-
-.navbar__reservar:hover {
-  text-decoration: none !important;
-  opacity: 0.85;
-}
-
-@media (max-width: 700px) {
+@media (max-width: 800px) {
+  .navbar__lado a:not(.boton) {
+    display: none; /* en móvil solo dejamos el logo y Reservar */
+  }
   .navbar {
-    padding: 1rem 1.2rem;
+    grid-template-columns: 1fr auto;
   }
-  .navbar__lado {
-    gap: 1rem;
-    font-size: 0.8rem;
-  }
-  /* En móvil quitamos el primer enlace de cada lado para que quepa */
-  .navbar__lado a:first-child:not(.navbar__reservar) {
+  .navbar__lado:first-child {
     display: none;
   }
   .navbar__logo {

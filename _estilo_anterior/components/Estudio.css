@@ -1,0 +1,74 @@
+.estudio {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr; /* foto grande | texto */
+  gap: 3rem;
+  padding: 6rem 2.5rem;
+  background: var(--ciruela);
+  color: var(--crema);
+}
+
+.estudio__foto {
+  background-size: cover;
+  background-position: center;
+}
+
+.estudio__foto--grande {
+  grid-row: span 2; /* ocupa la altura del texto y de las fotos pequeñas */
+  min-height: 560px;
+  background-image: url("/images/horizontal1.jpg");
+}
+
+.estudio__texto .titular {
+  color: var(--malva);
+  margin-bottom: 2rem;
+}
+
+.estudio__texto p {
+  max-width: 460px;
+  margin-bottom: 1rem;
+}
+
+.estudio__texto .boton {
+  margin-top: 1rem;
+}
+
+/* Las dos fotos pequeñas, una al lado de otra */
+.estudio__fotos-pequenas {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1rem;
+  align-self: end;
+}
+
+.estudio__foto--vertical {
+  aspect-ratio: 3 / 4;
+  background-image: url("/images/vertical1.jpg");
+}
+
+.estudio__foto--detalle {
+  background-image: url("/images/horizontal2.jpg");
+}
+
+/* Botón claro para fondos oscuros */
+.boton--claro {
+  background: var(--malva);
+  color: var(--ciruela);
+  border-color: var(--malva);
+}
+
+.boton--claro:hover {
+  background: transparent;
+  color: var(--malva);
+}
+
+@media (max-width: 800px) {
+  .estudio {
+    grid-template-columns: 1fr;
+    padding: 4rem 1.2rem;
+    gap: 2rem;
+  }
+  .estudio__foto--grande {
+    grid-row: auto;
+    min-height: 300px;
+  }
+}

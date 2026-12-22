@@ -1,0 +1,46 @@
+.pie {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding: 4rem var(--margen) 1.5rem;
+  background: var(--ciruela);
+  color: var(--crema);
+  font-size: 0.85rem;
+}
+
+.pie__logo {
+  font-family: var(--titulos);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--malva);
+}
+
+.pie__marca p {
+  margin-top: 0.6rem;
+  opacity: 0.8;
+}
+
+.pie h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--malva);
+  margin-bottom: 0.5rem;
+}
+
+.pie__legal {
+  grid-column: 1 / -1;
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(246, 241, 235, 0.2);
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+@media (max-width: 800px) {
+  .pie {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pie__marca {
+    grid-column: 1 / -1;
+  }
+}

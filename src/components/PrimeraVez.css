@@ -1,0 +1,40 @@
+.primera-vez {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr; /* titular | pasos */
+  gap: 3rem;
+  padding: 5.5rem var(--margen);
+  background: var(--malva);
+}
+
+.primera-vez__pasos {
+  list-style: none;
+  border-top: 1px solid var(--ciruela);
+}
+
+.primera-vez__pasos li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--ciruela);
+}
+
+.primera-vez__numero {
+  font-family: var(--titulos);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.primera-vez__pasos h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 800px) {
+  .primera-vez {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 4rem var(--margen);
+  }
+}

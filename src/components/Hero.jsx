@@ -1,25 +1,49 @@
 // Hero.jsx
-// Portada partida en dos fotos, con el titular enorme encima.
-// Las fotos van como fondo en Hero.css (clases hero__foto--1 y --2).
+// Portada partida: texto sobre ciruela a la izquierda, foto del estudio a la derecha,
+// y una fila de datos concretos abajo.
 import "./Hero.css";
+
+const DATOS = [
+  { numero: "8", texto: "personas como máximo por clase" },
+  { numero: "50'", texto: "de clase, sin prisas al empezar" },
+  { numero: "3", texto: "disciplinas: Reformer, Mat y Barre" },
+];
 
 function Hero() {
   return (
     <section className="hero">
-      <div className="hero__fotos">
-        <div className="hero__foto hero__foto--1" role="img" aria-label="Alumna haciendo pilates en el estudio"></div>
-        <div className="hero__foto hero__foto--2" role="img" aria-label="Sala de reformer de Malva"></div>
+      <div className="hero__texto">
+        <p className="etiqueta">Estudio de pilates en Gràcia, Barcelona</p>
+
+        <h1 className="hero__titular">
+          Pilates <em>en</em> grupos pequeños
+        </h1>
+
+        <p className="hero__intro">
+          Clases de Reformer, Mat y Barre con instructoras certificadas. Te corregimos la postura en cada
+          ejercicio porque nunca sois más de ocho.
+        </p>
+
+        <div className="hero__acciones">
+          <a href="#horario" className="boton boton--claro">
+            Ver horario y reservar
+          </a>
+          <a href="#primera-vez" className="enlace">
+            Es mi primera vez
+          </a>
+        </div>
       </div>
 
-      <div className="hero__texto">
-        <h1 className="titular">
-          Muévete <em>con</em> calma
-        </h1>
-        <p>Reformer, Mat y Barre en grupos pequeños, en el corazón de Barcelona.</p>
-        <a href="#horario" className="boton">
-          Reserva tu primera clase
-        </a>
-      </div>
+      <div className="hero__foto" role="img" aria-label="Sala de reformer del estudio Malva"></div>
+
+      <ul className="hero__datos">
+        {DATOS.map((dato) => (
+          <li key={dato.texto}>
+            <strong>{dato.numero}</strong>
+            <span>{dato.texto}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

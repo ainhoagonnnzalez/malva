@@ -1,36 +1,58 @@
 // Clases.jsx
-// Los tipos de clase en columnas, con un botón a todo el ancho abajo.
+// Las tres disciplinas, cada una con su foto, su nivel en una pestaña y datos concretos.
 import "./Clases.css";
 
 const TIPOS = [
   {
     nombre: "Reformer",
-    texto: "En máquina, con muelles que ayudan o resisten. Fuerza, control y postura en grupos de 8.",
+    nivel: "Todos los niveles",
+    foto: "/images/horizontal2.jpg",
+    datos: "50 min · 8 plazas · Máquina",
+    texto: "La máquina con muelles que ayuda o resiste según el ejercicio. Es la clase más completa para fuerza y postura.",
   },
   {
     nombre: "Mat",
-    texto: "En esterilla y con tu propio peso. La base del método: centro fuerte y columna móvil.",
+    nivel: "Inicial",
+    foto: "/images/horizontal1.jpg",
+    datos: "50 min · 12 plazas · Esterilla",
+    texto: "El método original, en esterilla y con tu propio peso. Ideal para empezar o para trabajar la movilidad.",
   },
   {
     nombre: "Barre",
-    texto: "Pilates con barra de ballet. Series cortas e intensas para piernas, glúteos y brazos.",
+    nivel: "Intermedio",
+    foto: "/images/portada.jpg",
+    datos: "45 min · 10 plazas · Barra",
+    texto: "Pilates con barra de ballet. Series cortas e intensas que trabajan piernas, glúteos y brazos.",
   },
 ];
 
 function Clases() {
   return (
     <section className="clases" id="clases">
-      {TIPOS.map((tipo) => (
-        <article key={tipo.nombre} className="clases__columna">
-          <div className="clases__contenido">
+      <div className="clases__cabecera">
+        <h2 className="titular">Nuestras clases</h2>
+        <p>Tres disciplinas, un mismo método. Si no sabes cuál elegir, empieza por Mat o por un Reformer de iniciación.</p>
+      </div>
+
+      <div className="clases__lista">
+        {TIPOS.map((tipo) => (
+          <article key={tipo.nombre} className="clase">
+            <div
+              className="clase__foto"
+              style={{ backgroundImage: `url(${tipo.foto})` }}
+              role="img"
+              aria-label={`Clase de ${tipo.nombre}`}
+            ></div>
+            <span className="clase__nivel">{tipo.nivel}</span>
             <h3>{tipo.nombre}</h3>
+            <p className="clase__datos">{tipo.datos}</p>
             <p>{tipo.texto}</p>
-          </div>
-          <a href="#horario" className="clases__boton">
-            Ver horario
-          </a>
-        </article>
-      ))}
+            <a href="#horario" className="enlace">
+              Ver horario de {tipo.nombre}
+            </a>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

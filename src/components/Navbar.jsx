@@ -1,25 +1,30 @@
 // Navbar.jsx
-// Logo en el centro y enlaces repartidos a los lados.
+// Barra fina de avisos arriba y, debajo, logo centrado con los enlaces a los lados.
 import "./Navbar.css";
 
 function Navbar() {
   return (
-    <header className="navbar">
-      <nav className="navbar__lado">
-        <a href="#clases">Clases</a>
-        <a href="#horario">Horario</a>
-      </nav>
+    <header className="cabecera">
+      <p className="cabecera__aviso">Primera clase de Reformer a 15 € · Carrer de Verdi 32, Gràcia</p>
 
-      <a href="#" className="navbar__logo">
-        Malva
-      </a>
+      <div className="navbar">
+        <nav className="navbar__lado">
+          <a href="#clases">Clases</a>
+          <a href="#primera-vez">Primera vez</a>
+          <a href="#horario">Horario</a>
+        </nav>
 
-      <nav className="navbar__lado navbar__lado--derecha">
-        <a href="#precios">Precios</a>
-        <a href="#horario" className="navbar__reservar">
-          Reservar
+        <a href="#" className="navbar__logo">
+          Malva
         </a>
-      </nav>
+
+        <nav className="navbar__lado navbar__lado--derecha">
+          <a href="#contacto">Contacto</a>
+          <a href="#horario" className="boton">
+            Reservar
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

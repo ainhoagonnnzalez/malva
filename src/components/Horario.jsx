@@ -36,7 +36,7 @@ function Horario() {
       setClases((anteriores) =>
         anteriores.map((clase) => (clase._id === id ? respuesta.data : clase))
       );
-      setAviso(`¡Reservada! ${respuesta.data.nombre}, ${respuesta.data.dia} a las ${respuesta.data.hora}.`);
+      setAviso(`Plaza reservada: ${respuesta.data.nombre}, ${respuesta.data.dia} a las ${respuesta.data.hora}.`);
     } catch (err) {
       // Si el servidor responde 409, la clase se ha llenado mientras mirabas
       setAviso(err.response?.data?.mensaje || "No se ha podido reservar.");
@@ -47,9 +47,10 @@ function Horario() {
 
   return (
     <section className="horario" id="horario">
-      <h2 className="titular">
-        Horario <em>semanal</em>
-      </h2>
+      <div className="horario__cabecera">
+        <h2 className="titular">Horario</h2>
+        <p>Reserva tu plaza aquí. Puedes cancelar sin coste hasta 12 horas antes de la clase.</p>
+      </div>
 
       <div className="horario__dias">
         {DIAS.map((dia) => (
@@ -64,29 +65,38 @@ function Horario() {
       </div>
 
       {aviso && <p className="horario__aviso">{aviso}</p>}
-      {cargando && <p>Cargando clases…</p>}
-      {error && <p className="horario__error">{error}</p>}
+      {cargando && <p className="horario__estado">Cargando clases…</p>}
+      {error && <p className="horario__estado">{error}</p>}
 
       {!cargando && !error && (
         <ul className="horario__lista">
-          {clasesDelDia.length === 0 && <li className="horario__vacio">No hay clases este día.</li>}
+          {clasesDelDia.length === 0 && <li className="horario__estado">No hay clases este día.</li>}
 
           {clasesDelDia.map((clase) => {
             const llena = clase.plazasLibres === 0;
             return (
               <li key={clase._id} className="horario__clase">
                 <span className="horario__hora">{clase.hora}</span>
+
                 <div className="horario__info">
                   <h3>{clase.nombre}</h3>
                   <p>
-                    {clase.tipo} · {clase.nivel} · con {clase.instructora}
+                    {clase.nivel} · {clase.duracion} min · {clase.instructora}
                   </p>
                 </div>
-                <span className={`horario__plazas ${llena ? "llena" : ""}`}>
-                  {llena ? "Completa" : `${clase.plazasLibres} plazas libres`}
-                </span>
+
+                {/* Un cuadrado por plaza: relleno = ocupada */}
+                <div className="horario__plazas" aria-label={`${clase.plazasLibres} plazas libres`}>
+                  <div className="horario__cuadros">
+                    {Array.from({ length: clase.plazasTotales }, (_, i) => (
+                      <span key={i} className={i < clase.plazasOcupadas ? "ocupada" : ""}></span>
+                    ))}
+                  </div>
+                  <small>{llena ? "Completa" : `${clase.plazasLibres} libres`}</small>
+                </div>
+
                 <button className="boton" disabled={llena} onClick={() => reservar(clase._id)}>
-                  Reservar
+                  {llena ? "Completa" : "Reservar"}
                 </button>
               </li>
             );

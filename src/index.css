@@ -1,16 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Sans:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&family=Allura&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap");
 
 /* index.css: paleta, tipografías y estilos que comparte toda la web */
 
 :root {
   --malva: #d9b8c4;
-  --malva-claro: #f1e4e8;
-  --crema: #f7f2ec;
+  --malva-claro: #efe2e6;
+  --crema: #f6f1eb;
   --ciruela: #4a1f2e;
-  --linea: rgba(74, 31, 46, 0.25);
+  --linea: rgba(74, 31, 46, 0.18);
 
-  --serif: "Bodoni Moda", Georgia, serif;
+  --titulos: "Lilita One", "Arial Black", sans-serif;
+  --manuscrita: "Allura", cursive;
   --sans: "DM Sans", system-ui, sans-serif;
+
+  --margen: clamp(1.2rem, 4vw, 3.5rem); /* margen lateral de todas las secciones */
 }
 
 *,
@@ -27,9 +30,11 @@ html {
 
 body {
   font-family: var(--sans);
+  font-size: 15px;
   background: var(--crema);
   color: var(--ciruela);
-  line-height: 1.5;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 img {
@@ -47,30 +52,42 @@ button {
   cursor: pointer;
 }
 
-/* Titulares enormes de cada sección */
+/* Titular de sección: grueso pero contenido, nada de ocupar media pantalla */
 .titular {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(3rem, 9vw, 8rem);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
+  font-family: var(--titulos);
+  font-weight: 400; /* Lilita One solo tiene un grosor */
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
-/* Palabra en cursiva dentro de un titular: <em>con</em> */
+/* Palabra manuscrita dentro de un titular, solo como detalle */
 .titular em {
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--manuscrita);
+  font-style: normal;
+  text-transform: none;
+  font-size: 0.75em;
+  letter-spacing: 0;
 }
 
-/* Botón principal: bloque ciruela, se vacía al pasar el ratón */
+/* Texto pequeño que acompaña a un titular: "Horario · semana del 22 dic" */
+.etiqueta {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Botón principal: rectángulo ciruela */
 .boton {
   display: inline-block;
   background: var(--ciruela);
   color: var(--crema);
   border: 1px solid var(--ciruela);
-  padding: 0.9rem 2rem;
-  font-size: 0.95rem;
-  transition: background 0.25s, color 0.25s;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
 }
 
 .boton:hover {
@@ -79,6 +96,16 @@ button {
 }
 
 .boton:disabled {
-  opacity: 0.4;
+  background: transparent;
+  color: var(--ciruela);
+  opacity: 0.35;
   cursor: not-allowed;
+}
+
+/* Enlace con flecha, para acciones secundarias */
+.enlace {
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
 }
