@@ -1,0 +1,411 @@
+/*
+  movil.css
+  Todo lo que cambia en el móvil, en un solo sitio y por secciones.
+  Se importa al final de App.jsx para que gane a los estilos de ordenador.
+  Ideas: menos espacio vacío, letras y botones cómodos para el dedo (mínimo 48 px),
+  tarjetas que se deslizan de lado en vez de apilarse, y formularios sin zoom en iPhone.
+*/
+
+@media (max-width: 800px) {
+  /* ---------- General ---------- */
+  .seccion {
+    padding: 3rem var(--margen);
+  }
+
+  .seccion__cabecera {
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .titular {
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+  }
+
+  /* Botones más altos y fáciles de pulsar */
+  .boton {
+    padding: 1rem 1.3rem;
+    font-size: 0.78rem;
+  }
+
+  /* Botones principales de cada bloque: a todo el ancho */
+  .plan .boton,
+  .contacto__form .boton,
+  .detalle__texto .boton,
+  .inicio-precios .boton,
+  .primera-vez .boton {
+    display: block;
+    width: 100%;
+  }
+
+  /* ---------- Cabecera ---------- */
+  .cabecera__aviso {
+    font-size: 0.7rem;
+    padding: 0.4rem var(--margen);
+  }
+
+  .navbar {
+    padding: 0.7rem var(--margen);
+  }
+
+  .navbar__logo {
+    font-size: 1.45rem;
+  }
+
+  .navbar__lado .boton {
+    padding: 0.7rem 0.9rem;
+  }
+
+  /* Botón de menú: rectangular como el resto, con dos rayas */
+  .navbar__menu {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 4px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .navbar__rayas {
+    display: grid;
+    gap: 4px;
+    width: 16px;
+  }
+
+  .navbar__rayas::before,
+  .navbar__rayas::after {
+    content: "";
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.25s;
+  }
+
+  /* Abierto: las rayas forman una X */
+  .navbar__menu[aria-expanded="true"] .navbar__rayas::before {
+    transform: translateY(2.75px) rotate(45deg);
+  }
+
+  .navbar__menu[aria-expanded="true"] .navbar__rayas::after {
+    transform: translateY(-2.75px) rotate(-45deg);
+  }
+
+  /* Menú abierto: ocupa toda la pantalla, enlaces grandes */
+  .navbar__movil {
+    position: absolute; /* justo debajo de la cabecera */
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100dvh; /* hasta abajo de la pantalla (la página no se mueve mientras está abierto) */
+    z-index: 50;
+    background: var(--crema);
+    padding: 1rem var(--margen) 2rem;
+    overflow-y: auto;
+    border-top: 1px solid var(--linea);
+    animation: menu-entra 0.3s ease-out;
+  }
+
+  .navbar__movil a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--linea);
+    font-family: var(--titulos);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    font-size: 2rem;
+  }
+
+  .navbar__movil a::after {
+    content: "→";
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  .navbar__movil a.active {
+    background: none;
+    color: #8a4a62;
+  }
+
+  .navbar__movil-datos {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    opacity: 0.8;
+  }
+
+  @keyframes menu-entra {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+
+  /* ---------- Portada ---------- */
+  .hero {
+    min-height: 520px;
+  }
+
+  .hero__titular {
+    font-size: clamp(3.6rem, 19vw, 5.5rem);
+  }
+
+  .hero__intro {
+    font-size: 0.95rem;
+    max-width: 30ch;
+  }
+
+  /* Los tres datos en una fila compacta de tres columnas */
+  .hero__datos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero__datos li {
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 0.8rem;
+    border-bottom: none;
+    border-right: 1px solid var(--linea);
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  .hero__datos li:first-child {
+    padding-left: var(--margen);
+  }
+
+  .hero__datos li:last-child {
+    border-right: none;
+  }
+
+  .hero__datos strong {
+    font-size: 1.6rem;
+  }
+
+  /* ---------- Bandas ---------- */
+  .banda {
+    padding: 1rem 0;
+  }
+
+  .banda__grupo > span {
+    font-size: 2.6rem;
+  }
+
+  .banda--pequena .banda__grupo > span {
+    font-size: 1.7rem;
+  }
+
+  /* ---------- Tarjetas de clases: se deslizan de lado ---------- */
+  .clases__lista {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* al soltar, se queda una tarjeta centrada */
+    margin: 0 calc(var(--margen) * -1); /* llega hasta el borde de la pantalla */
+    padding: 0 var(--margen) 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .clases__lista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .clases__lista > .clase {
+    flex: 0 0 82%; /* se ve un trozo de la siguiente: invita a deslizar */
+    scroll-snap-align: start;
+    scroll-margin-left: var(--margen);
+  }
+
+  .clase__marco {
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .clase h3 {
+    font-size: 1.35rem;
+  }
+
+  /* ---------- Primera vez ---------- */
+  .primera-vez__pasos li {
+    padding: 1.1rem 0;
+  }
+
+  /* ---------- Página de cada clase ---------- */
+  .detalle__foto {
+    min-height: 0;
+    aspect-ratio: 4 / 3.4;
+    margin: 1rem var(--margen) 0;
+  }
+
+  .detalle__texto {
+    padding: 1.8rem var(--margen) 2.5rem;
+  }
+
+  .detalle__titular {
+    font-size: 3.2rem;
+  }
+
+  .detalle__datos {
+    font-size: 0.9rem;
+  }
+
+  .detalle__listas {
+    gap: 2.5rem;
+  }
+
+  .detalle__otra {
+    padding: 1.2rem 0;
+  }
+
+  .detalle__otra span {
+    font-size: 1.5rem;
+  }
+
+  /* ---------- Cabecera de página ---------- */
+  .cabecera-pagina {
+    padding: 2.2rem var(--margen) 1.8rem;
+    gap: 1.2rem;
+  }
+
+  .cabecera-pagina__titular {
+    font-size: clamp(2.6rem, 12vw, 3.4rem);
+  }
+
+  /* ---------- Horario ---------- */
+  /* Días en una fila que se desliza, sin saltar a dos líneas */
+  .horario__dias {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(var(--margen) * -1);
+    padding: 0 var(--margen);
+    scrollbar-width: none;
+  }
+
+  .horario__dias::-webkit-scrollbar {
+    display: none;
+  }
+
+  .horario__dias button {
+    flex: 0 0 auto;
+    padding: 0.9rem 1.1rem;
+  }
+
+  /* Cada clase como una ficha: hora a la izquierda, nombre y plazas a la derecha,
+     y el botón debajo a todo el ancho (fácil de pulsar con el pulgar) */
+  .horario__clase {
+    grid-template-columns: 4.6rem 1fr; /* hora con ancho fijo: los nombres quedan alineados */
+    grid-template-areas:
+      "hora info"
+      ". plazas"
+      "boton boton";
+    gap: 0.7rem 1rem;
+    padding: 1.3rem 0;
+  }
+
+  .horario__hora {
+    grid-area: hora;
+    font-size: 1.35rem;
+  }
+
+  .horario__info {
+    grid-area: info;
+  }
+
+  .horario__plazas {
+    grid-area: plazas;
+  }
+
+  .horario__clase .boton {
+    grid-area: boton;
+    width: 100%;
+  }
+
+  /* ---------- Precios ---------- */
+  .planes {
+    gap: 1.2rem;
+  }
+
+  .plan {
+    padding: 1.6rem 1.3rem;
+  }
+
+  /* La cuota más elegida primero en el móvil */
+  .plan--destacado {
+    order: -1;
+    margin-top: 0.9rem;
+  }
+
+  .plan__precio {
+    font-size: 2.6rem;
+  }
+
+  .precios__sueltas li {
+    gap: 1rem;
+    font-size: 0.92rem;
+  }
+
+  /* ---------- Estudio ---------- */
+  .espacio {
+    gap: 1.5rem;
+  }
+
+  .espacio__foto--1 {
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .espacio__foto--2 {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Equipo: se desliza de lado como las clases */
+  .equipo__lista {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--margen) * -1);
+    padding: 0 var(--margen) 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .equipo__lista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .equipo__lista > .persona {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    scroll-margin-left: var(--margen);
+  }
+
+  /* ---------- Contacto ---------- */
+  /* 16 px como mínimo: si es menor, el iPhone hace zoom al escribir */
+  .contacto__form input,
+  .contacto__form select,
+  .contacto__form textarea {
+    font-size: 16px;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .contacto {
+    gap: 2.5rem;
+  }
+
+  .preguntas summary {
+    padding: 1.1rem 0;
+    gap: 1rem;
+  }
+
+  /* ---------- Pie ---------- */
+  .pie {
+    gap: 2rem 1.5rem;
+  }
+
+  .pie__marca {
+    grid-column: 1 / -1;
+  }
+}

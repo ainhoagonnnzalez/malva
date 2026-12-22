@@ -27,6 +27,19 @@
   animation: acercar 2.4s ease-out both;
 }
 
+/*
+  Pantallas más altas que anchas (móvil, ventana estrecha): la foto horizontal
+  solo enseñaba un trozo. Usamos una vertical (vertical3, alumna de rodillas
+  en el reformer). En esas pantallas no sale en "¿Es tu primera vez?", así no se repite.
+*/
+@media (max-aspect-ratio: 1/1) {
+  .hero::before {
+    background:
+      linear-gradient(rgba(45, 20, 30, 0.38), rgba(45, 20, 30, 0.38)),
+      url("/images/vertical3.jpg") center 35% / cover no-repeat;
+  }
+}
+
 .hero__texto {
   position: relative; /* queda por encima del velo */
   display: flex;

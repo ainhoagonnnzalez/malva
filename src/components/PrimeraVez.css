@@ -63,3 +63,10 @@
     padding: 4rem var(--margen);
   }
 }
+
+/* Si la pantalla es más alta que ancha, esta foto es la de la portada: aquí la quitamos */
+@media (max-aspect-ratio: 1/1) {
+  .primera-vez__foto {
+    display: none;
+  }
+}

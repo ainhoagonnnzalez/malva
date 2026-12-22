@@ -36,6 +36,11 @@ function Navbar() {
     return () => window.removeEventListener("scroll", alHacerScroll);
   }, []);
 
+  // Con el menú abierto, la página de detrás no se mueve
+  useEffect(() => {
+    document.body.style.overflow = menuAbierto ? "hidden" : "";
+  }, [menuAbierto]);
+
   // Transparente solo en la portada, arriba del todo y con el menú cerrado
   const transparente = esInicio && !haBajado && !menuAbierto;
 
@@ -66,7 +71,7 @@ function Navbar() {
               {enlace.texto}
             </NavLink>
           ))}
-          <Link to="/horario" className={`boton ${transparente ? "boton--claro" : ""}`}>
+          <Link to="/horario" className={`boton ${transparente ? "boton--claro" : ""}`} onClick={cerrarMenu}>
             Reservar
           </Link>
           <button
@@ -74,6 +79,7 @@ function Navbar() {
             onClick={() => setMenuAbierto(!menuAbierto)}
             aria-expanded={menuAbierto}
           >
+            <span className="navbar__rayas" aria-hidden="true"></span>
             {menuAbierto ? "Cerrar" : "Menú"}
           </button>
         </nav>
@@ -87,6 +93,11 @@ function Navbar() {
               {enlace.texto}
             </NavLink>
           ))}
+          <p className="navbar__movil-datos">
+            Carrer de Verdi 32, Gràcia
+            <br />
+            Lunes a viernes 8:30 – 21:00 · Sábados 9:30 – 13:00
+          </p>
         </nav>
       )}
     </header>

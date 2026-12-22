@@ -12,6 +12,8 @@ import Precios from "./pages/Precios";
 import Estudio from "./pages/Estudio";
 import Contacto from "./pages/Contacto";
 import NoEncontrada from "./pages/NoEncontrada";
+// Al final: los ajustes de móvil ganan a los estilos de ordenador
+import "./movil.css";
 
 function App() {
   return (
